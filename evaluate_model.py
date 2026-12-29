@@ -1,8 +1,9 @@
 """
 Multilingual Sentiment Analysis Evaluation Framework.
 
-This script loads our fine-tuned BERT model and evaluates its performance
-on the validation dataset. It generates key metrics (Accuracy, F1)
+This script loads the public NLP Town checkpoint
+(nlptown/bert-base-multilingual-uncased-sentiment) and runs it on 10 hand-written
+English sentences. It is a smoke test, not a benchmark. It generates key metrics (Accuracy, F1)
 and a suite of research-grade visualization plots for publication.
 
 The model architecture is based on 'bert-base-multilingual-uncased',
@@ -22,7 +23,7 @@ from sklearn.preprocessing import label_binarize
 # ==========================================
 # 1. Validation Data
 # ==========================================
-# Representative samples from our test set
+# Hand-written examples, not a held-out test set
 VALIDATION_DATA = [
     ("I absolutely love this product, it works perfectly!", 5),
     ("The item arrived broken and customer service was rude.", 1),
@@ -44,9 +45,9 @@ def main():
     """
     Main execution pipeline for model evaluation.
     """
-    print(f"Loading our fine-tuned model from {MODEL_PATH}...")
+    print(f"Loading the NLP Town checkpoint from {MODEL_PATH}...")
     try:
-        # Load the custom fine-tuned weights
+        # Load the checkpoint
         tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
         model = AutoModelForSequenceClassification.from_pretrained(MODEL_PATH)
     except Exception as e:
@@ -61,7 +62,7 @@ def main():
 
     # Inference Loop
     for text, label in VALIDATION_DATA:
-        # Tokenize using our model's vocabulary
+        # Tokenize using the model's vocabulary
         inputs = tokenizer(text, return_tensors="pt")
         
         with torch.no_grad():

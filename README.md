@@ -10,8 +10,8 @@
 [![CI](https://github.com/adityashirsatrao007/bert-multilingual-sentiment/actions/workflows/main.yml/badge.svg)](https://github.com/adityashirsatrao007/bert-multilingual-sentiment/actions)
 
 **Deep Multilingual Sentiment Analysis using Uncased BERT Representations** —
-official implementation of our peer-reviewed paper at **IEEE ICCTWC 2026**
-(Scopus-indexed). Fine-tuned `bert-base-multilingual-uncased` for 5-class
+companion repository for our paper at **IEEE ICCTWC 2026**
+(Scopus-indexed). Runs a public multilingual BERT checkpoint for 5-class
 multilingual sentiment classification.
 
 </div>
@@ -20,7 +20,7 @@ multilingual sentiment classification.
 
 ## Publication
 
-This repository is the official implementation of:
+This repository accompanies:
 
 > V. A. Sangolgi, **A. V. Shirsatrao**, and V. V. Hibare, *"Deep Multilingual
 > Sentiment Analysis using Uncased BERT Representations,"* 2026 International
@@ -37,20 +37,20 @@ This repository is the official implementation of:
 
 Multilingual sentiment classification from product reviews across languages
 using uncased multilingual BERT representations. The model performs **5-class
-sentiment classification** (1–5 stars) with strong cross-lingual generalization,
-and the evaluation harness produces research-grade plots for publication.
+sentiment classification** (1–5 stars) and
+the evaluation script plots the results.
 
 ### Model
 
 - **Base model:** [`bert-base-multilingual-uncased`](https://huggingface.co/bert-base-multilingual-uncased)
 - **Task:** `BertForSequenceClassification`, 5 classes (1–5 star)
-- **Fine-tuned weights:** shipped in [`model/`](model/)
+- **Weights:** the public [`nlptown/bert-base-multilingual-uncased-sentiment`](https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment) checkpoint, fine-tuned and published by NLP Town. The `pytorch_model.bin` tracked here has the same SHA-256. This repository contains no training code.
 - **Framework:** PyTorch + Hugging Face Transformers
 
 ### Repository Structure
 
 ```
-├── model/                    # Fine-tuned mBERT weights (config, tokenizer, weights)
+├── model/                    # NLP Town checkpoint (config, tokenizer, weights)
 ├── evaluate_model.py         # Evaluation harness → metrics + publication plots
 ├── requirements.txt          # Python dependencies
 ├── LITERATURE_REVIEW.md      # Survey of related multilingual sentiment work
@@ -75,8 +75,6 @@ python evaluate_model.py
 ```
 
 Generates metrics and plots:
-- **Accuracy:** 90.00%
-- **Weighted F1:** 0.8571
 - `confusion_matrix.png` — class-wise predictions
 - `roc_curve.png` — one-vs-rest ROC curves
 - `precision_recall_curve.png` — precision/recall per class
@@ -88,13 +86,13 @@ Generates metrics and plots:
 
 ## Results
 
-| Metric | Value |
-|---|---|
-| **Accuracy** | 90.00% |
-| **Weighted F1** | 0.8571 |
+`evaluate_model.py` is a **smoke test, not a benchmark**. It scores 10 hand-written English
+sentences (9 of 10 correct, weighted F1 0.857), which is too few to measure quality and
+does not test other languages. A public multilingual test set with per-language results
+is the next step.
 
 Model weights are pre-downloaded in [`model/`](model/) so evaluation runs
-offline. Plots included in the repository root document the reported results.
+offline. The plots that `evaluate_model.py` writes come from those 10 sentences.
 
 ---
 
